@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Typeset Atlas">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#090b10" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7dd3fc" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="2" />
+  <line x1="14" y1="12" x2="14" y2="52" stroke="#94a3b8" stroke-opacity="0.16" stroke-width="1" />
+  <line x1="50" y1="12" x2="50" y2="52" stroke="#94a3b8" stroke-opacity="0.16" stroke-width="1" />
+  <path
+    d="M30 16c-7.2 0-12.5 4.4-12.5 10.6 0 6.1 5.3 10.4 12.5 10.4h2.5v11.5a2 2 0 1 0 4 0V20h4v28.5a2 2 0 1 0 4 0V20h3a2 2 0 1 0 0-4H30Zm2.5 17H30c-4.8 0-8.2-2.6-8.2-6.4S25.2 20 30 20h2.5v13Z"
+    fill="url(#accent)"
+  />
+</svg>

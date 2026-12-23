@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Typeset Atlas · Fix Widows, Orphans &amp; Rivers in LaTeX &amp; Typst Books &amp; Theses</title>
+  <meta
+    name="description"
+    content="Interactive editorial microtypography guide for LaTeX, Typst, and CSS Paged Media. Fix widows, orphans, runts, rivers, stacked hyphens, gutter, and bleed in books and theses."
+  />
+  <meta
+    name="keywords"
+    content="LaTeX microtypography, Typst pagination, widows and orphans LaTeX, microtype, book typesetting, thesis formatting, editorial typography, CSS Paged Media, stacked hyphens, rivers typography"
+  />
+  <meta name="author" content="Diego Linares" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://diegol117.github.io/typeset-atlas/" />
+
+  <!-- PWA & Icons -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <meta name="theme-color" content="#090b10" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Typeset Atlas" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Typeset Atlas" />
+  <meta property="og:url" content="https://diegol117.github.io/typeset-atlas/" />
+  <meta property="og:title" content="Typeset Atlas · Fix Widows, Orphans &amp; Rivers in LaTeX &amp; Typst Books &amp; Theses" />
+  <meta
+    property="og:description"
+    content="12 editorial microtypography criteria with visual specimens, Before/After thesis spreads, LaTeX/Typst equivalents, and a persistent pre-PDF checklist."
+  />
+  <meta property="og:image" content="https://diegol117.github.io/typeset-atlas/assets/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="es_ES" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Typeset Atlas · Editorial Microtypography for LaTeX &amp; Typst" />
+  <meta
+    name="twitter:description"
+    content="Practical guide to fix widows, orphans, runts, rivers, and pagination defects in books and academic theses."
+  />
+  <meta name="twitter:image" content="https://diegol117.github.io/typeset-atlas/assets/og-preview.png" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Typeset Atlas",
+      "alternateName": "Atlas de Párrafos",
+      "url": "https://diegol117.github.io/typeset-atlas/",
+      "applicationCategory": "ReferenceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": ["en", "es"],
+      "description": "Interactive editorial microtypography reference for fixing widows, orphans, runts, rivers, stacked hyphens, and pagination defects in LaTeX, Typst, and CSS Paged Media books and theses.",
+      "author": {
+        "@type": "Person",
+        "name": "Diego Linares",
+        "url": "https://diegol117.github.io/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  </script>
+
+  <!-- Fonts & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" data-scroll-target="top">
+        <span class="brand-mark" aria-hidden="true">¶</span>
+        <span data-i18n="brand">Typeset Atlas</span>
+      </a>
+      <nav class="nav" aria-label="Main sections">
+        <a href="#criteriaGrid" data-scroll-target="criteriaGrid" data-i18n="navCriteria">Criteria</a>
+        <a href="#antes-despues" data-scroll-target="antes-despues" data-i18n="navCompare">Before/After</a>
+        <a href="#checklist" data-scroll-target="checklist" data-i18n="navChecklist">Checklist</a>
+        <a href="#equivalencias" data-scroll-target="equivalencias" data-i18n="navEquiv">LaTeX/Typst</a>
+        <details class="index-menu">
+          <summary data-i18n="navIndex">Index (12)</summary>
+          <div class="index-panel" role="menu">
+            <a href="#viudas" data-scroll-target="viudas" data-i18n="idx01">01 · Widows</a>
+            <a href="#huerfanas" data-scroll-target="huerfanas" data-i18n="idx02">02 · Orphans</a>
+            <a href="#runts" data-scroll-target="runts" data-i18n="idx03">03 · Short lines (runts)</a>
+            <a href="#rios" data-scroll-target="rios" data-i18n="idx04">04 · Rivers</a>
+            <a href="#guiones" data-scroll-target="guiones" data-i18n="idx05">05 · Stacked hyphens</a>
+            <a href="#sangria" data-scroll-target="sangria" data-i18n="idx06">06 · First-line indent</a>
+            <a href="#encabezados" data-scroll-target="encabezados" data-i18n="idx07">07 · Headings &amp; floats</a>
+            <a href="#latex" data-scroll-target="latex" data-i18n="idx08">08 · LaTeX / Typst</a>
+            <a href="#microespaciado" data-scroll-target="microespaciado" data-i18n="idx09">09 · Microspacing</a>
+            <a href="#ritmo-vertical" data-scroll-target="ritmo-vertical" data-i18n="idx10">10 · Rhythm (glue)</a>
+            <a href="#impresion" data-scroll-target="impresion" data-i18n="idx11">11 · Print (gutter/bleed)</a>
+            <a href="#revision" data-scroll-target="revision" data-i18n="idx12">12 · Final review</a>
+          </div>
+        </details>
+      </nav>
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button class="lang-btn active" id="langEn" type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button class="lang-btn" id="langEs" type="button" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" data-i18n="themePaper">Editorial paper</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap" id="top">
+    <section class="hero">
+      <div class="hero-top-row">
+        <span class="eyebrow" data-i18n="heroEyebrow">Editorial microtypography · Books &amp; theses</span>
+        <div class="social-icons" aria-label="Personal links and social networks">
+          <a class="icon-btn" href="https://github.com/diegol117/typeset-atlas" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub · typeset-atlas">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+            </svg>
+          </a>
+          <a class="icon-btn" href="https://diegol117.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Personal website" title="Personal website">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 3.172 3 10.5V20a1 1 0 0 0 1 1h5v-6h6v6h5a1 1 0 0 0 1-1v-9.5l-9-7.328Z"/>
+            </svg>
+          </a>
+          <a class="icon-btn" href="https://www.linkedin.com/in/diegolinares117/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14ZM8.34 10.03H5.67V18h2.67v-7.97ZM7 5.75a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 0 0 0-3.1ZM18.33 13.1c0-2.16-1.15-3.17-2.69-3.17-1.24 0-1.8.68-2.11 1.16v-1.06h-2.66V18h2.66v-4.18c0-.22.02-.45.08-.61.18-.45.58-.92 1.26-.92.89 0 1.24.69 1.24 1.7V18h2.67l-.45-4.9Z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <h1 data-i18n-html="heroTitle">The invisible architecture of the <em>paragraph</em>.</h1>
+      <p class="hero-copy" data-i18n-html="heroCopy">
+        A modern, practical guide to <em>widows</em>, <em>orphans</em>, <em>runts</em>, <em>rivers</em>,
+        indentation, pagination rules, <em>glue</em>, <em>gutter</em>, <em>bleed</em>, and editorial sign-off for
+        academic manuscripts and printed editions.
+      </p>
+      <div class="hero-bottom-row">
+        <div class="metrics">
+          <div class="metric"><strong>12</strong><span data-i18n="metric1">Key criteria</span></div>
+          <div class="metric"><strong>PDF / Print</strong><span data-i18n="metric2">Editorial focus</span></div>
+          <div class="metric"><strong>LaTeX &amp; Typst</strong><span data-i18n="metric3">Technical control</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="tabs" role="tablist" aria-label="Filter criteria">
+        <button class="tab active" data-filter="all" type="button" data-i18n="tabAll">All</button>
+        <button class="tab" data-filter="saltos" type="button" data-i18n="tabBreaks">Breaks &amp; cuts</button>
+        <button class="tab" data-filter="ritmo" type="button" data-i18n="tabRhythm">Rhythm &amp; color</button>
+        <button class="tab" data-filter="estructura" type="button" data-i18n="tabStructure">Structure</button>
+        <button class="tab" data-filter="codigo" type="button" data-i18n="tabCode">Automation</button>
+        <button class="tab" data-filter="impresion" type="button" data-i18n="tabPrint">Print &amp; close</button>
+      </div>
+      <input class="search" id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search criterion, symptom, or fix..." />
+    </section>
+
+    <main class="grid" id="criteriaGrid">
+      <article class="card" id="viudas" data-category="saltos">
+        <div class="card-head"><span class="pill pill-saltos" data-i18n="catSaltos">Breaks &amp; cuts</span><a class="idx-link" href="#viudas" data-scroll-target="viudas">01</a></div>
+        <h2 data-i18n-html="c1Title">Widows (<em>widows</em>)</h2>
+        <p class="desc" data-i18n="c1Desc">The last line of a paragraph isolated at the top of the next page or column.</p>
+        <div class="specimen">
+          <div class="specimen-label" data-i18n="specimenLabel">Visual specimen</div>
+          <div class="page-pair">
+            <div class="page-box"><span class="line"></span><span class="line"></span><span class="line short"></span></div>
+            <div class="page-box alert"><span class="line tiny highlight"></span><span class="line"></span><span class="line"></span></div>
+          </div>
+        </div>
+        <div class="meta-grid">
+          <div><h3 data-i18n="metaImpact">In theses &amp; books</h3><p data-i18n="c1Impact">Breaks visual continuity across facing pages.</p></div>
+          <div><h3 data-i18n="metaFix">How to fix</h3><p data-i18n-html="c1Fix">Adjust leading/tracking or raise <code>\widowpenalty</code>.</p></div>
+        </div>
+      </article>
+
+      <article class="card" id="huerfanas" data-category="saltos">
+        <div class="card-head"><span class="pill pill-saltos" data-i18n="catSaltos">Breaks &amp; cuts</span><a class="idx-link" href="#huerfanas" data-scroll-target="huerfanas">02</a></div>
+        <h2 data-i18n-html="c2Title">Orphans (<em>orphans</em>)</h2>
+        <p class="desc" data-i18n="c2Desc">The first line of a paragraph stranded at the bottom of a page or column.</p>
+        <div class="specimen">
+          <div class="specimen-label" data-i18n="specimenLabel">Visual specimen</div>
+          <div class="page-pair">
+            <div class="page-box alert"><span class="line"></span><span class="line"></span><span class="line tiny highlight"></span></div>
+            <div class="page-box"><span class="line"></span><span class="line short"></span></div>
+          </div>
+        </div>
+        <div class="meta-grid">
+          <div><h3 data-i18n="metaImpact">In theses &amp; books</h3><p data-i18n="c2Impact">Weakens the visual anchor of the paragraph opening.</p></div>
+          <div><h3 data-i18n="metaFix">How to fix</h3><p data-i18n-html="c2Fix">Set <code>\clubpenalty</code> in LaTeX or <code>orphans</code> in CSS/Typst.</p></div>
+        </div>
+      </article>
+
+      <article class="card" id="runts" data-category="ritmo">
+        <div class="card-head"><span class="pill pill-ritmo" data-i18n="catRitmo">Rhythm &amp; color</span><a class="idx-link" href="#runts" data-scroll-target="runts">03</a></div>
+        <h2 data-i18n-html="c3Title">Short final lines (<em>runts</em>)</h2>
+        <p class="desc" data-i18n="c3Desc">A paragraph ending with a single short word or syllable left alone.</p>
+        <div class="specimen">
+          <div class="specimen-label" data-i18n="specimenLabel">Visual specimen</div>
+          <div class="page-box single"><span class="line"></span><span class="line"></span><span class="line micro highlight"></span></div>
+        </div>
+        <div class="meta-grid">
+          <div><h3 data-i18n="metaImpact">In theses &amp; books</h3><p data-i18n="c3Impact">Creates unwanted gaps in texts with generous leading.</p></div>
+          <div><h3 data-i18n="metaFix">How to fix</h3><p data-i18n-html="c3Fix">Trim 1–2 words or use <code>looseness</code> carefully.</p></div>
+        </div>
+      </article>
+
+      <article class="card" id="rios" data-category="ritmo">
+        <div class="card-head"><span class="pill pill-ritmo" data-i18n="catRitmo">Rhythm &amp; color</span><a class="idx-link" href="#rios" data-scroll-target="rios">04</a></div>
+        <h2 data-i18n-html="c4Title">Rivers of white space (<em>rivers</em>)</h2>
+        <p class="desc" data-i18n="c4Desc">Chains of word spaces aligned diagonally or vertically in justified text.</p>
+        <div class="specimen">
+          <div class="specimen-label" data-i18n="specimenLabel">Visual specimen</div>
+          <div class="rivers-box"><div class="river-slash"></div><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span></div>
+        </div>
+        <div class="meta-grid">
+          <div><h3 data-i18n="metaImpact">In theses &amp; books</h3><p data-i18n="c4Impact">Common in narrow columns or wide typefaces.</p></div>
+          <div><h3 data-i18n="metaFix">How to fix</h3><p data-i18n-html="c4Fix">Enable <code>microtype</code>, tune measure, and check hyphenation.</p></div>
+        </div>
+      </article>
+
+      <article class="card" id="guiones" data-category="ritmo">
+        <div class="card-head"><span class="pill pill-ritmo" data-i18n="catRitmo">Rhythm &amp; color</span><a class="idx-link" href="#guiones" data-scroll-target="guiones">05</a></div>
+        <h2 data-i18n="c5Title">Stacked hyphens</h2>
+        <p class="desc" data-i18n="c5Desc">Two or more consecutive hyphenated line endings in a row.</p>
+        <div class="specimen">
+          <div class="specimen-label" data-i18n="specimenLabel">Visual specimen</div>
+          <div class="page-box single"><span class="line hyphen"></span><span class="line hyphen alert-line"></span><span class="line hyphen alert-line"></span></div>
+        </div>
+        <div class="meta-grid">
+          <div><h3 data-i18n="metaImpact">In theses &amp; books</h3><p data-i18n="c5Impact">Frequent with compound words and technical appendices.</p></div>
+          <div><h3 data-i18n="metaFix">How to fix</h3><p data-i18n-html="c5Fix">Raise <code>\doublehyphendemerits</code> and add <code>\hyphenation</code> exceptions.</p></div>
+        </div>
+      </article>
+
+      <article class="card" id="sangria" data-category="estructura">
+        <div class="card-head"><span class="pill pill-estructura" data-i18n="catEstructura">Structure</span><a class="idx-link" href="#sangria" data-scroll-target="sangria">06</a></div>
+        <h2 data-i18n="c6Title">First-line indent &amp; transition</h2>
+        <p class="desc" data-i18n="c6Desc">Balance between first-line indentation and vertical paragraph spacing.</p>
+        <div class="specimen">
+          <div class="specimen-label" data-i18n="specimenLabel">Visual specimen</div>
+          <div class="indent-box">
+            <div class="indent-row"><span class="indent-gap" aria-hidden="true"></span><span class="line"></span></div>
+            <span class="line"></span>
+            <span class="line short"></span>
+            <div class="indent-row indent-spacer"><span class="indent-gap" aria-hidden="true"></span><span class="line highlight"></span></div>
+            <span class="line"></span>
+          </div>
+        </div>
+        <div class="meta-grid">
+          <div><h3 data-i18n="metaImpact">In theses &amp; books</h3><p data-i18n="c6Impact">Avoid combining large indent with large gap; first paragraph after a heading is usually flush left.</p></div>
+          <div><h3 data-i18n="metaFix">How to fix</h3><p data-i18n="c6Fix">Keep one consistent paragraph separation marker across the entire book.</p></div>
+        </div>
+      </article>
+
+      <article class="card" id="encabezados" data-category="estructura">
+        <div class="card-head"><span class="pill pill-estructura" data-i18n="catEstructura">Structure</span><a class="idx-link" href="#encabezados" data-scroll-target="encabezados">07</a></div>
+        <h2 data-i18n="c7Title">Headings, citations &amp; captions</h2>
+        <p class="desc" data-i18n="c7Desc">Subheadings, tables, and figure captions separated from their anchor across pages.</p>
+        <div class="specimen">
+          <div class="specimen-label" data-i18n="specimenLabel">Visual specimen</div>
+          <div class="page-pair">
+            <div class="page-box alert">
+              <span class="line"></span>
+              <span class="line short"></span>
+              <div class="anchor-slot anchor-detached"><span class="line tiny highlight"></span></div>
+            </div>
+            <div class="page-box">
+              <div class="anchor-slot anchor-linked">
+                <span class="line tiny highlight"></span>
+                <span class="line"></span>
+                <span class="line short"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="meta-grid">
+          <div><h3 data-i18n="metaImpact">In theses &amp; books</h3><p data-i18n-html="c7Impact">A heading at the bottom without its paragraph hurts more than a <em>widow</em>.</p></div>
+          <div><h3 data-i18n="metaFix">How to fix</h3><p data-i18n-html="c7Fix">Use <code>needspace</code>, <code>longtable</code>/<code>tabularray</code>, and <code>break-after: avoid</code>.</p></div>
+        </div>
+      </article>
+
+      <article class="card" id="latex" data-category="codigo">
+        <div class="card-head"><span class="pill pill-codigo" data-i18n="catCodigo">Automation</span><a class="idx-link" href="#latex" data-scroll-target="latex">08</a></div>
+        <h2 data-i18n="c8Title">Programmatic control in LaTeX &amp; Typst</h2>
+        <p class="desc" data-i18n="c8Desc">Baseline rules to reduce defects before the final visual pass.</p>
+        <div class="code-wrap">
+          <button class="copy-btn" type="button" data-copy-target="latexSnippet" data-i18n="copyBtn">Copy</button>
+          <pre class="code-box"><code id="latexSnippet">\usepackage{microtype}
+\clubpenalty=10000
+\widowpenalty=10000
+\doublehyphendemerits=10000</code></pre>
+        </div>
+        <div class="meta-grid">
+          <div><h3 data-i18n="c8Rule">Golden rule</h3><p data-i18n="c8RuleText">Do not freeze manual tweaks until citations and figures are final.</p></div>
+          <div><h3 data-i18n="c8Alt">Typst / CSS Print</h3><p data-i18n-html="c8AltText">Combine <code>orphans</code>, <code>widows</code>, and spread-by-spread review.</p></div>
+        </div>
+      </article>
+
+      <article class="card" id="microespaciado" data-category="ritmo">
+        <div class="card-head"><span class="pill pill-ritmo" data-i18n="catRitmo">Rhythm &amp; color</span><a class="idx-link" href="#microespaciado" data-scroll-target="microespaciado">09</a></div>
+        <h2 data-i18n="c9Title">Microspacing &amp; punctuation</h2>
+        <p class="desc" data-i18n="c9Desc">Fine orthotypographic details that prevent awkward line breaks.</p>
+        <div class="meta-grid">
+          <div><h3 data-i18n="c9Key">Key checks</h3><p data-i18n-html="c9KeyText">No double spaces or space before <code>?</code>, <code>!</code>, or closing quotes; consistent dashes (— / –) and quotation marks.</p></div>
+          <div><h3 data-i18n="c9Ref">References</h3><p data-i18n-html="c9RefText">Bind <code>Fig. 1</code> or <code>p. 24</code> with <code>~</code> in LaTeX or <code>NBSP</code> in HTML/CSS.</p></div>
+        </div>
+      </article>
+
+      <article class="card" id="ritmo-vertical" data-category="estructura">
+        <div class="card-head"><span class="pill pill-estructura" data-i18n="catEstructura">Structure</span><a class="idx-link" href="#ritmo-vertical" data-scroll-target="ritmo-vertical">10</a></div>
+        <h2 data-i18n="c10Title">Vertical rhythm &amp; page balance</h2>
+        <p class="desc" data-i18n="c10Desc">Consistent typographic color across text blocks, equations, and endings.</p>
+        <div class="meta-grid">
+          <div><h3 data-i18n-html="c10Glue">Elastic space (<em>glue</em>)</h3><p data-i18n="c10GlueText">Let spacing between blocks flex before altering body leading.</p></div>
+          <div><h3 data-i18n="c10Eq">Display equations</h3><p data-i18n="c10EqText">Check punctuation and keep each equation paired with its lead-in sentence.</p></div>
+        </div>
+      </article>
+
+      <article class="card" id="impresion" data-category="impresion">
+        <div class="card-head"><span class="pill pill-impresion" data-i18n="catImpresion">Print &amp; close</span><a class="idx-link" href="#impresion" data-scroll-target="impresion">11</a></div>
+        <h2 data-i18n="c11Title">Print, binding &amp; spreads</h2>
+        <p class="desc" data-i18n="c11Desc">Physical constraints of the spine, guillotine, and imposition.</p>
+        <div class="meta-grid">
+          <div><h3 data-i18n="c11Gutter">Gutter &amp; parity</h3><p data-i18n-html="c11GutterText">Compensate the spine with <em>gutter</em>; start chapters on recto pages with clean folios.</p></div>
+          <div><h3 data-i18n="c11Bleed">Trim &amp; bleed</h3><p data-i18n-html="c11BleedText">Provide <em>bleed</em> and safe zones for full-page backgrounds and figures.</p></div>
+        </div>
+      </article>
+
+      <article class="card" id="revision" data-category="impresion">
+        <div class="card-head"><span class="pill pill-impresion" data-i18n="catImpresion">Print &amp; close</span><a class="idx-link" href="#revision" data-scroll-target="revision">12</a></div>
+        <h2 data-i18n="c12Title">Readability, notes &amp; freeze</h2>
+        <p class="desc" data-i18n="c12Desc">Comfortable reading measure, footnote consistency, and editing order.</p>
+        <div class="meta-grid">
+          <div><h3 data-i18n="c12Width">Measure &amp; contrast</h3><p data-i18n="c12WidthText">Aim for 60–80 characters per line and crisp contrast in tables.</p></div>
+          <div><h3 data-i18n="c12Notes">Notes &amp; lock</h3><p data-i18n-html="c12NotesText">Freeze <em>widows</em>, <em>orphans</em>, and <code>looseness</code> after locking citations.</p></div>
+        </div>
+      </article>
+    </main>
+
+    <section class="matrix-section" id="equivalencias">
+      <span class="eyebrow" data-i18n="equivEyebrow">Quick reference</span>
+      <h2 data-i18n="equivTitle">Equivalents: LaTeX, Typst &amp; CSS Paged Media</h2>
+      <div class="table-wrap">
+        <table class="equiv-table">
+          <thead>
+            <tr>
+              <th data-i18n="thCriterion">Criterion</th>
+              <th>LaTeX (<code>microtype</code> / TeX)</th>
+              <th>Typst</th>
+              <th>CSS Paged Media</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n-html="rowWidows">Widows (<em>widows</em>)</td>
+              <td><code>\widowpenalty=10000</code></td>
+              <td><code>par</code> + block control</td>
+              <td><code>widows: 3;</code></td>
+            </tr>
+            <tr>
+              <td data-i18n-html="rowOrphans">Orphans (<em>orphans</em>)</td>
+              <td><code>\clubpenalty=10000</code></td>
+              <td><code>block(breakable: false)</code></td>
+              <td><code>orphans: 3;</code></td>
+            </tr>
+            <tr>
+              <td data-i18n="rowHyphens">Stacked hyphens</td>
+              <td><code>\doublehyphendemerits=10000</code></td>
+              <td><code>text(hyphenate: ...)</code></td>
+              <td><code>hyphenate-limit-lines: 2;</code></td>
+            </tr>
+            <tr>
+              <td data-i18n-html="rowGlue">Expansion / <em>glue</em></td>
+              <td><code>\usepackage[protrusion,expansion]{microtype}</code></td>
+              <td><code>set par(justify: true)</code></td>
+              <td><code>text-align: justify;</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="compare-section" id="antes-despues">
+      <div class="compare-head">
+        <div>
+          <span class="eyebrow" data-i18n="compEyebrow">Practical examples · Thesis spreads</span>
+          <h2 data-i18n="compTitle">Before and after applying the criteria</h2>
+          <p class="compare-sub" data-i18n="compSub">
+            Two simulated spreads: Example 1 covers pagination &amp; microspacing; Example 2 covers stacked hyphens, rivers, detached headings, dashes, and indentation.
+          </p>
+        </div>
+        <div class="compare-actions">
+          <button class="mode-btn active" id="btnBoth" type="button" data-i18n="modeBoth">Side by side</button>
+          <button class="mode-btn" id="btnBefore" type="button" data-i18n="modeBefore">Before only</button>
+          <button class="mode-btn" id="btnAfter" type="button" data-i18n="modeAfter">After only</button>
+          <button class="toggle-marks" id="btnMarks" type="button" aria-pressed="true" data-i18n="toggleMarks">Highlight issues</button>
+        </div>
+      </div>
+
+      <!-- EXAMPLE 1 -->
+      <div class="example-block">
+        <div class="example-title-row">
+          <h3 class="example-heading" data-i18n="ex1Heading">Example 1 · Widows, orphans, runts &amp; microspacing</h3>
+          <span class="example-pill" data-i18n="ex1Pill">Criteria 01, 02, 03, 09</span>
+        </div>
+        <div class="compare-grid" id="compareGrid1">
+          <div class="sheet sheet-before">
+            <div class="sheet-top">
+              <span class="badge badge-bad" data-i18n="badgeBad">Before · Uncorrected</span>
+              <span class="sheet-meta">p. 42 → p. 43</span>
+            </div>
+            <div class="spread">
+              <div class="mini-page">
+                <div class="mini-folio">42</div>
+                <h4 class="mini-h" data-i18n="ex1H">2.4 Method stability</h4>
+                <p class="mini-p" data-i18n-html="ex1BeforeP1">
+                  In convergence tests, dispersion grows when the time step exceeds
+                  <mark class="mark-bad">10</mark> <mark class="mark-bad">mm</mark> in the initial sample
+                  <mark class="mark-bad">?</mark>
+                </p>
+                <p class="mini-p" data-i18n="ex1BeforeP2">To prevent numerical coupling oscillations, the mesh was adjusted.</p>
+                <div class="mini-footer-orphan">
+                  <span class="mini-tag" data-i18n="tagOrphan">Orphan at bottom</span>
+                  <mark class="mark-bad" data-i18n="ex1Orphan">However, experimental validation in</mark>
+                </div>
+              </div>
+              <div class="mini-page">
+                <div class="mini-folio">43</div>
+                <p class="mini-p" data-i18n-html="ex1BeforeP3"><mark class="mark-bad">nonlinear subdomains requires an</mark> additional review of boundary conditions.</p>
+                <p class="mini-p" data-i18n-html="ex1BeforeP4">The results in <mark class="mark-bad">Fig.</mark> <mark class="mark-bad">1</mark> confirm the <mark class="mark-bad">"stable"</mark> range.</p>
+                <p class="mini-p"><mark class="mark-bad" data-i18n="ex1Runt">yes.</mark></p>
+              </div>
+            </div>
+            <ul class="audit-list bad">
+              <li data-i18n-html="ex1AuditBad1"><strong>Orphan &amp; widow:</strong> the paragraph splits into one stranded line at each end.</li>
+              <li data-i18n-html="ex1AuditBad2"><strong>Punctuation &amp; units:</strong> space before <code>?</code>, breakable <code>10 mm</code>, straight quotes, and runt ending.</li>
+            </ul>
+          </div>
+
+          <div class="sheet sheet-after">
+            <div class="sheet-top">
+              <span class="badge badge-good" data-i18n="badgeGood">After · Corrected</span>
+              <span class="sheet-meta">p. 42 → p. 43</span>
+            </div>
+            <div class="spread">
+              <div class="mini-page">
+                <div class="mini-folio">42</div>
+                <h4 class="mini-h" data-i18n="ex1H">2.4 Method stability</h4>
+                <p class="mini-p no-indent" data-i18n-html="ex1AfterP1">
+                  In convergence tests, dispersion grows when the time step exceeds
+                  <mark class="mark-good">10&nbsp;mm</mark> in the initial sample<mark class="mark-good">.</mark>
+                </p>
+                <p class="mini-p" data-i18n="ex1AfterP2">To prevent numerical coupling oscillations, the mesh was adjusted uniformly.</p>
+                <p class="mini-p" data-i18n-html="ex1AfterP3">As shown in <mark class="mark-good">Fig.&nbsp;1</mark>, the <mark class="mark-good">“stable”</mark> regime remains consistent.</p>
+              </div>
+              <div class="mini-page">
+                <div class="mini-folio">43</div>
+                <p class="mini-p no-indent" data-i18n="ex1AfterP4">However, experimental validation in nonlinear subdomains requires an additional review.</p>
+                <p class="mini-p" data-i18n-html="ex1AfterP5">The protocol on <mark class="mark-good">p.&nbsp;24</mark> summarizes the parameters recommended for replication.</p>
+              </div>
+            </div>
+            <ul class="audit-list good">
+              <li data-i18n-html="ex1AuditGood1"><strong>Clean breaks:</strong> the paragraph opens intact on p. 43 with no <em>widows</em> or <em>orphans</em>.</li>
+              <li data-i18n-html="ex1AuditGood2"><strong>Microtypography:</strong> <code>10&nbsp;mm</code>, <code>Fig.&nbsp;1</code>, and <code>p.&nbsp;24</code> bound with <code>NBSP</code>; proper quotes.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXAMPLE 2 -->
+      <div class="example-block">
+        <div class="example-title-row">
+          <h3 class="example-heading" data-i18n="ex2Heading">Example 2 · Stacked hyphens, rivers, detached heading &amp; indentation</h3>
+          <span class="example-pill" data-i18n="ex2Pill">Criteria 04, 05, 06, 07, 10</span>
+        </div>
+        <div class="compare-grid" id="compareGrid2">
+          <div class="sheet sheet-before">
+            <div class="sheet-top">
+              <span class="badge badge-bad" data-i18n="badgeBad">Before · Uncorrected</span>
+              <span class="sheet-meta">p. 68 → p. 69</span>
+            </div>
+            <div class="spread">
+              <div class="mini-page">
+                <div class="mini-folio">68</div>
+                <p class="mini-p mini-justify mini-river-bg" data-i18n-html="ex2BeforeP1">
+                  The <mark class="mark-bad">&nbsp;&nbsp;double-spaced</mark> calibration <mark class="mark-bad">-</mark> used across narrow columns <mark class="mark-bad">-</mark> creates visible white rivers inside the block.
+                </p>
+                <div class="mini-hyphen-stack">
+                  <span data-i18n-html="ex2HStack1">parameteri<mark class="mark-bad">-</mark></span>
+                  <span data-i18n-html="ex2HStack2">zation&nbsp;con<mark class="mark-bad">-</mark></span>
+                  <span data-i18n-html="ex2HStack3">trolling&nbsp;ex<mark class="mark-bad">-</mark></span>
+                  <span data-i18n="ex2HStack4">periments.</span>
+                </div>
+                <div class="mini-footer-orphan">
+                  <span class="mini-tag" data-i18n="tagDetached">Detached heading</span>
+                  <h4 class="mini-h" data-i18n="ex2H">3.1 Final discussion</h4>
+                </div>
+              </div>
+              <div class="mini-page">
+                <div class="mini-folio">69</div>
+                <p class="mini-p" data-i18n-html="ex2BeforeP2"><mark class="mark-bad">Indented opening</mark> separated from its heading, followed by an oversized vertical gap.</p>
+                <p class="mini-p mini-big-gap" data-i18n-html="ex2BeforeP3"><mark class="mark-bad">Indent + large gap</mark> doubles the paragraph signal and breaks vertical rhythm.</p>
+              </div>
+            </div>
+            <ul class="audit-list bad">
+              <li data-i18n-html="ex2AuditBad1"><strong>Stacked hyphens &amp; rivers:</strong> three consecutive hyphens and wide gaps from poor justification.</li>
+              <li data-i18n-html="ex2AuditBad2"><strong>Structure &amp; dashes:</strong> heading stranded on p. 68, wrong hyphen <code>-</code> for em-dash, and indent + large gap.</li>
+            </ul>
+          </div>
+
+          <div class="sheet sheet-after">
+            <div class="sheet-top">
+              <span class="badge badge-good" data-i18n="badgeGood">After · Corrected</span>
+              <span class="sheet-meta">p. 68 → p. 69</span>
+            </div>
+            <div class="spread">
+              <div class="mini-page">
+                <div class="mini-folio">68</div>
+                <p class="mini-p no-indent" data-i18n-html="ex2AfterP1">
+                  The <mark class="mark-good">single-spaced</mark> calibration <mark class="mark-good">—</mark>used across balanced columns<mark class="mark-good">—</mark> keeps even typographic color throughout the block.
+                </p>
+                <p class="mini-p" data-i18n-html="ex2AfterP2">
+                  Proper hyphenation limits prevent stacked line endings and preserve comfortable reading flow across technical terms.
+                </p>
+              </div>
+              <div class="mini-page">
+                <div class="mini-folio">69</div>
+                <h4 class="mini-h" data-i18n="ex2H">3.1 Final discussion</h4>
+                <p class="mini-p no-indent" data-i18n-html="ex2AfterP3"><mark class="mark-good">Flush-left opening</mark> anchored directly beneath its heading for clear visual entry.</p>
+                <p class="mini-p" data-i18n-html="ex2AfterP4"><mark class="mark-good">Single marker:</mark> consistent first-line indent with no excessive gap between paragraphs.</p>
+              </div>
+            </div>
+            <ul class="audit-list good">
+              <li data-i18n-html="ex2AuditGood1"><strong>Even color:</strong> no stacked hyphens, no double spaces, and no white rivers.</li>
+              <li data-i18n-html="ex2AuditGood2"><strong>Anchored structure:</strong> heading moves with its paragraph to p. 69; proper em-dashes (<code>—</code>) and consistent indent.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="checklist" id="checklist">
+      <h2 data-i18n="checkTitle">Sign-off checklist before exporting the final PDF</h2>
+      <div class="check-grid">
+        <label class="check-item">
+          <input type="checkbox" data-check-id="spreads" />
+          <span><strong data-i18n="ck1Title">1. Facing spreads</strong><span data-i18n-html="ck1Desc">Chapters on recto pages, <em>gutter</em> compensated, and clean folios.</span></span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-check-id="floats" />
+          <span><strong data-i18n="ck2Title">2. Tables, notes &amp; floats</strong><span data-i18n="ck2Desc">Repeated headers, anchored captions, and consistent notes.</span></span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-check-id="math" />
+          <span><strong data-i18n="ck3Title">3. Equations, units &amp; URLs</strong><span data-i18n-html="ck3Desc">No overflows, <code>NBSP</code> on units, and clean line breaks.</span></span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-check-id="final-pass" />
+          <span><strong data-i18n="ck4Title">4. Final pass</strong><span data-i18n-html="ck4Desc">No <em>widows</em>, <em>orphans</em>, or <em>runts</em> after locking citations.</span></span>
+        </label>
+      </div>
+    </section>
+
+    <div class="live-status" id="liveStatus" aria-live="polite"></div>
+
+    <footer>
+      <span data-i18n="footerCopy">Typeset Atlas · Books &amp; Theses</span>
+      <div class="social-icons" aria-label="Personal links and social networks">
+        <a class="icon-btn" href="https://github.com/diegol117/typeset-atlas" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub · typeset-atlas">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+          </svg>
+        </a>
+        <a class="icon-btn" href="https://diegol117.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Personal website" title="Personal website">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 3.172 3 10.5V20a1 1 0 0 0 1 1h5v-6h6v6h5a1 1 0 0 0 1-1v-9.5l-9-7.328Z"/>
+          </svg>
+        </a>
+        <a class="icon-btn" href="https://www.linkedin.com/in/diegolinares117/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14ZM8.34 10.03H5.67V18h2.67v-7.97ZM7 5.75a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 0 0 0-3.1ZM18.33 13.1c0-2.16-1.15-3.17-2.69-3.17-1.24 0-1.8.68-2.11 1.16v-1.06h-2.66V18h2.66v-4.18c0-.22.02-.45.08-.61.18-.45.58-.92 1.26-.92.89 0 1.24.69 1.24 1.7V18h2.67l-.45-4.9Z"/>
+          </svg>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
